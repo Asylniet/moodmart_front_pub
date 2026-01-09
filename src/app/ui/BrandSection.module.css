@@ -1,0 +1,28 @@
+.productsContainer {
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.productsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.productCard {
+  max-width: 600px;
+  min-width: 200px;
+}
+
+.brandSection img {
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .productsContainer {
+    flex-wrap: nowrap;
+  }
+
+  .productsContainer > * {
+    scroll-snap-align: start;
+  }
+}

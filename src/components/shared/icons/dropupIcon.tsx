@@ -1,0 +1,28 @@
+import React from 'react';
+import { IconType } from '../../../core/type/icon.type';
+
+export const DropupIcon: React.FC<IconType> = ({
+  size = 32,
+  color = '#131315',
+  className,
+  onClick,
+}) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      className={`${className} group hover:cursor-pointer`}
+      onClick={onClick}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M7.29289 11.2929C7.68342 10.9024 8.31658 10.9024 8.70711 11.2929L16 18.5858L23.2929 11.2929C23.6834 10.9024 24.3166 10.9024 24.7071 11.2929C25.0976 11.6834 25.0976 12.3166 24.7071 12.7071L16.7071 20.7071C16.3166 21.0976 15.6834 21.0976 15.2929 20.7071L7.29289 12.7071C6.90237 12.3166 6.90237 11.6834 7.29289 11.2929Z"
+        fill={color}
+      />
+    </svg>
+  );
+};

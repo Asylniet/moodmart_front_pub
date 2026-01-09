@@ -1,0 +1,47 @@
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+#      - name: Restore cache
+#        run: |
+#          if [ -d "../cache/node_modules" ]; then
+#            sudo mkdir -p node_modules
+#            rsync -a --stats ../cache/node_modules/. node_modules
+#          fi
+#          if [ -d "../cache/.next/cache" ]; then
+#            sudo mkdir -p .next/cache
+#            cp -R ../cache/.next/cache/. .next/cache
+#          fi
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy moodmartkz
+        run: |
+          sudo rm -rf /var/www/moodmartkz/*
+          sudo rsync -a --stats -R . /var/www/moodmartkz/
+          cd /var/www/moodmartkz
+          pm2 restart app || pm2 start npm --name "app" -- start
+
+#  cache:
+#    runs-on: self-hosted
+#    needs: build
+#    steps:
+#      - name: Save cache
+#        run: |
+#          sudo mkdir -p ../cache
+#          sudo mkdir -p ../cache/.next/cache
+#
+#          sudo rsync -a --stats node_modules ../cache/node_modules
+#          sudo cp -R .next/cache/. ../cache/.next/cache

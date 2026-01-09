@@ -1,0 +1,48 @@
+.burger-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background-color: black;
+  position: absolute;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    background-color 0.5s ease;
+}
+
+.burger {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.burger::before {
+  top: -7px;
+}
+
+.burger::after {
+  top: 7px;
+}
+
+.burger.active {
+  background-color: transparent;
+}
+
+.burger.active::before {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active::after {
+  transform: rotate(-45deg) translate(5px, -5px);
+}

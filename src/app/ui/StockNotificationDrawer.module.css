@@ -1,0 +1,16 @@
+@media (max-width: 715px) {
+  .stock-drawer .my-52 {
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+  .stock-drawer .mx-32 {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .stock-drawer h2 {
+    font-size: 28px;
+  }
+  .stock-drawer p {
+    font-size: 16px;
+  }
+}
